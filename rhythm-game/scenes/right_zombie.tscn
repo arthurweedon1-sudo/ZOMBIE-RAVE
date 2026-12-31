@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://bos80f6pg73pb"]
+
+[ext_resource type="Script" uid="uid://b5p3wrc1hkafg" path="res://scripts/right_zombie.gd" id="1_nqxj5"]
+[ext_resource type="Texture2D" uid="uid://brcht5wia2ifk" path="res://assets/arrowRight.png" id="1_o3gd8"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_k41lo"]
+radius = 11.0
+
+[node name="right zombie" type="Node2D" unique_id=1794827999]
+script = ExtResource("1_nqxj5")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1330422226]
+scale = Vector2(0.65, 0.65)
+texture = ExtResource("1_o3gd8")
+
+[node name="right" type="Area2D" parent="." unique_id=1615514972]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="right" unique_id=1940943415]
+shape = SubResource("CircleShape2D_k41lo")

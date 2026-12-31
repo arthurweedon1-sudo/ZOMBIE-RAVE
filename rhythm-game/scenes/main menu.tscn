@@ -1,0 +1,68 @@
+[gd_scene format=3 uid="uid://d1mtpqpnjrb2o"]
+
+[ext_resource type="Script" uid="uid://cbnqchp1wtau4" path="res://scripts/main menu.gd" id="1_5hgee"]
+
+[node name="Control" type="Control" unique_id=1772427260]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_5hgee")
+
+[node name="Label" type="Label" parent="." unique_id=2006250267]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.349
+anchor_right = 0.5
+anchor_bottom = 0.349
+offset_left = -37.0
+offset_top = -60.82
+offset_right = 54.0
+offset_bottom = 10.18
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 22
+text = "ZOMBIE
+RAVE"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=908982479]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -39.5
+offset_top = -23.0
+offset_right = 39.5
+offset_bottom = 113.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="play" type="Button" parent="VBoxContainer" unique_id=1440241186]
+layout_mode = 2
+theme_override_font_sizes/font_size = 9
+text = "PLAY"
+
+[node name="options" type="Button" parent="VBoxContainer" unique_id=1108817570]
+layout_mode = 2
+theme_override_font_sizes/font_size = 9
+text = "OPTIONS"
+
+[node name="credits" type="Button" parent="VBoxContainer" unique_id=2038355019]
+layout_mode = 2
+theme_override_font_sizes/font_size = 9
+text = "CREDITS"
+
+[node name="quit" type="Button" parent="VBoxContainer" unique_id=1820369578]
+layout_mode = 2
+theme_override_font_sizes/font_size = 9
+text = "QUIT"
+
+[connection signal="pressed" from="VBoxContainer/play" to="." method="_on_play_pressed"]
+[connection signal="pressed" from="VBoxContainer/options" to="." method="_on_options_pressed"]
+[connection signal="pressed" from="VBoxContainer/credits" to="." method="_on_credits_pressed"]
+[connection signal="pressed" from="VBoxContainer/quit" to="." method="_on_quit_pressed"]

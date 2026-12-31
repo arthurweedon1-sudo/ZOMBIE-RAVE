@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://2eqsmbvam7qc"]
+
+[ext_resource type="Script" uid="uid://dt52tywobm4ge" path="res://scripts/up_zombie.gd" id="1_d1y2c"]
+[ext_resource type="Texture2D" uid="uid://bwra4sg1d21hx" path="res://assets/arrowUp.png" id="1_lkeoc"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_k41lo"]
+radius = 11.0
+
+[node name="up zombie" type="Node2D" unique_id=1308908892]
+script = ExtResource("1_d1y2c")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1728599733]
+scale = Vector2(0.65, 0.65)
+texture = ExtResource("1_lkeoc")
+
+[node name="up" type="Area2D" parent="." unique_id=1004826036]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="up" unique_id=1957347660]
+shape = SubResource("CircleShape2D_k41lo")

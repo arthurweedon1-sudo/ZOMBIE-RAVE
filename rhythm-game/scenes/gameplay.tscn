@@ -1,0 +1,154 @@
+[gd_scene format=3 uid="uid://01d3e5ns26j6"]
+
+[ext_resource type="Script" uid="uid://37panftw8tub" path="res://scripts/gameplay.gd" id="1_00tan"]
+[ext_resource type="PackedScene" uid="uid://borne8ol7xmod" path="res://scenes/player.tscn" id="1_7biu0"]
+[ext_resource type="PackedScene" uid="uid://cclpxlgg1eb0n" path="res://scenes/zombie_generator.tscn" id="3_l1v76"]
+[ext_resource type="PackedScene" uid="uid://c4p26dvuly7tw" path="res://scenes/down_zombie.tscn" id="4_4bh5q"]
+[ext_resource type="PackedScene" uid="uid://c3lwbtihjwhuh" path="res://scenes/zombie_generator_up.tscn" id="5_4bh5q"]
+[ext_resource type="PackedScene" uid="uid://d1yuus33drmus" path="res://scenes/zombie_generator_left.tscn" id="6_e124b"]
+[ext_resource type="PackedScene" uid="uid://b41b6w1p4fgxp" path="res://scenes/zombie_generator_right.tscn" id="7_101mb"]
+[ext_resource type="AudioStream" uid="uid://c5t2fjopnhi66" path="res://assets/lvl1.wav" id="8_e124b"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_ungyi"]
+radius = 6.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_k41lo"]
+radius = 39.0
+height = 110.0
+
+[sub_resource type="Animation" id="Animation_4bh5q"]
+resource_name = "SONG1"
+length = 34.0
+step = 0.25
+tracks/0/type = "audio"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AudioStreamPlayer2D")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"clips": [{
+"end_offset": 0.0,
+"start_offset": 0.0,
+"stream": ExtResource("8_e124b")
+}],
+"times": PackedFloat32Array(0)
+}
+tracks/0/use_blend = true
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("zombie generator")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(3, 4.75, 5),
+"transitions": PackedFloat32Array(1, 1, 1),
+"values": [{
+"args": [],
+"method": &"make_zombie"
+}, {
+"args": [],
+"method": &"make_zombie"
+}, {
+"args": [],
+"method": &"make_zombie"
+}]
+}
+tracks/2/type = "method"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("zombie generator left")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(3.5, 5.5),
+"transitions": PackedFloat32Array(1, 1),
+"values": [{
+"args": [],
+"method": &"make_zombie"
+}, {
+"args": [],
+"method": &"make_zombie"
+}]
+}
+tracks/3/type = "method"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("zombie generator up")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(4, 6),
+"transitions": PackedFloat32Array(1, 1),
+"values": [{
+"args": [],
+"method": &"make_zombie"
+}, {
+"args": [],
+"method": &"make_zombie"
+}]
+}
+tracks/4/type = "method"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("zombie generator right")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(4.5, 6.5),
+"transitions": PackedFloat32Array(1, 1),
+"values": [{
+"args": [],
+"method": &"make_zombie"
+}, {
+"args": [],
+"method": &"make_zombie"
+}]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_e124b"]
+_data = {
+&"SONG1": SubResource("Animation_4bh5q")
+}
+
+[node name="Node2D" type="Node2D" unique_id=401484175]
+script = ExtResource("1_00tan")
+
+[node name="CharacterBody2D" parent="." unique_id=160863681 instance=ExtResource("1_7biu0")]
+z_index = 1
+position = Vector2(160, 90)
+
+[node name="fail area" type="Area2D" parent="." unique_id=1689825749]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="fail area" unique_id=1300241889]
+position = Vector2(160, 91)
+shape = SubResource("CapsuleShape2D_ungyi")
+
+[node name="hit area" type="Area2D" parent="." unique_id=1544143510]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="hit area" unique_id=1707551797]
+position = Vector2(160, 91)
+shape = SubResource("CapsuleShape2D_k41lo")
+
+[node name="zombie generator" parent="." unique_id=1221629100 instance=ExtResource("3_l1v76")]
+position = Vector2(160, 0)
+scene_to_instanciate = ExtResource("4_4bh5q")
+
+[node name="zombie generator up" parent="." unique_id=1056084947 instance=ExtResource("5_4bh5q")]
+z_index = 2
+position = Vector2(160, 180)
+
+[node name="zombie generator left" parent="." unique_id=1830367523 instance=ExtResource("6_e124b")]
+z_index = 2
+position = Vector2(320, 90)
+
+[node name="zombie generator right" parent="." unique_id=1162581366 instance=ExtResource("7_101mb")]
+z_index = 2
+position = Vector2(0, 90)
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=1848689097]
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1869153661]
+libraries/ = SubResource("AnimationLibrary_e124b")
+autoplay = &"SONG1"

@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://c4p26dvuly7tw"]
+
+[ext_resource type="Texture2D" uid="uid://dyk60myudu7d6" path="res://assets/arrowDown.png" id="1_7aael"]
+[ext_resource type="Script" uid="uid://dewgqo3u6g8as" path="res://scripts/down_zombie.gd" id="1_17eja"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_k41lo"]
+radius = 11.0
+
+[node name="down zombie" type="Node2D" unique_id=1971294215]
+script = ExtResource("1_17eja")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=599769647]
+scale = Vector2(0.65, 0.65)
+texture = ExtResource("1_7aael")
+
+[node name="down" type="Area2D" parent="." unique_id=1113282783]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="down" unique_id=269442284]
+shape = SubResource("CircleShape2D_k41lo")

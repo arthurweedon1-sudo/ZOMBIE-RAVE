@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://borne8ol7xmod"]
+
+[ext_resource type="Script" uid="uid://dnhwjj3cno0os" path="res://scripts/character_body_2d.gd" id="1_3vyb7"]
+[ext_resource type="Texture2D" uid="uid://b6kkkclac18r5" path="res://assets/player back.PNG" id="2_dqkch"]
+[ext_resource type="Texture2D" uid="uid://l6cdbjcfyrvg" path="res://assets/player front.PNG" id="3_qlg0r"]
+[ext_resource type="Texture2D" uid="uid://ba4wcfhkrlwrg" path="res://assets/player side.PNG" id="4_tuyoq"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_k41lo"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_dqkch")
+}],
+"loop": 1,
+"name": &"idle back",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_qlg0r")
+}],
+"loop": 1,
+"name": &"idle front",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_tuyoq")
+}],
+"loop": 1,
+"name": &"idle side",
+"speed": 20.0
+}]
+
+[node name="CharacterBody2D" type="CharacterBody2D" unique_id=160863681]
+script = ExtResource("1_3vyb7")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=772030946]
+sprite_frames = SubResource("SpriteFrames_k41lo")
+animation = &"idle front"
+autoplay = "idle side"

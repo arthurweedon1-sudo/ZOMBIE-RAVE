@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://c3lwbtihjwhuh"]
+
+[ext_resource type="PackedScene" uid="uid://cclpxlgg1eb0n" path="res://scenes/zombie_generator.tscn" id="1_55u7d"]
+[ext_resource type="PackedScene" uid="uid://2eqsmbvam7qc" path="res://scenes/up_zombie.tscn" id="2_hphu5"]
+
+[node name="zombie generator up" unique_id=1221629100 instance=ExtResource("1_55u7d")]
+scene_to_instanciate = ExtResource("2_hphu5")

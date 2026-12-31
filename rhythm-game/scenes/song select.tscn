@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://cs8wf7x5c7u17"]
+
+[node name="Node2D" type="Node2D" unique_id=1194626906]
+
+[node name="top bar" type="ColorRect" parent="." unique_id=1649146790]
+offset_right = 320.0
+offset_bottom = 27.0
+color = Color(1, 0, 0.08235294, 1)
+
+[node name="song seleceion" type="ColorRect" parent="." unique_id=570837415]
+offset_left = 1.0
+offset_top = 27.0
+offset_right = 208.0
+offset_bottom = 180.0
+color = Color(0, 1, 0, 1)
+
+[node name="song choice" type="ScrollContainer" parent="song seleceion" unique_id=1217990676]
+layout_mode = 0
+offset_right = 205.0
+offset_bottom = 134.0
+
+[node name="song1" type="Button" parent="song seleceion/song choice" unique_id=526637114]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "         song 1                              "
+
+[node name="Button" type="Button" parent="song seleceion/song choice/song1" unique_id=292268597]
+layout_mode = 0
+offset_left = 5.0
+offset_top = 2.0
+offset_right = 25.0
+offset_bottom = 22.0
+
+[node name="character" type="ColorRect" parent="." unique_id=837623442]
+offset_left = 208.0
+offset_top = 27.0
+offset_right = 320.0
+offset_bottom = 180.0
+color = Color(0, 0, 1, 1)

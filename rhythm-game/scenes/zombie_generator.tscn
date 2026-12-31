@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://cclpxlgg1eb0n"]
+
+[ext_resource type="Script" uid="uid://dqpno5sbjvc2g" path="res://scripts/zombie_generator.gd" id="1_b2lbb"]
+[ext_resource type="PackedScene" uid="uid://bos80f6pg73pb" path="res://scenes/right_zombie.tscn" id="2_xos1j"]
+
+[node name="zombie generator" type="Node2D" unique_id=1221629100]
+script = ExtResource("1_b2lbb")
+scene_to_instanciate = ExtResource("2_xos1j")
